@@ -24,7 +24,7 @@ public class Agente2 extends Agent {
     @Override
     protected void setup() {
         System.out.println("==================================================");
-        System.out.println("Hola, soy el Agente 2, comunicándome con el Agente1, Agente3, Agente4 y Agente5");
+        System.out.println("Hola, soy el Agente 2, comunicándome con el Agente3, Agente4 y Agente5");
         System.out.println("==================================================");
 
         // Primero: comportamiento SIMPLE para la cadena 1→2→3
@@ -95,8 +95,18 @@ public class Agente2 extends Agent {
      */
     class ResponderCiclico extends CyclicBehaviour {
 
+        // --- NUEVA DIRECTRIZ: CONTADOR DE MENSAJES ---
+        private int contador = 0;
+
         @Override
         public void action() {
+            // --- NUEVA DIRECTRIZ: RESTRICCIÓN A 3 MENSAJES ---
+            if (contador >= 15) {
+                System.out.println("[Agente2] Restricción de 3 mensajes alcanzada. Terminando comunicación cíclica.");
+                myAgent.doDelete();
+                return;
+            }
+
             // Escuchar mensajes cíclicos de Agente4 o Agente5
             ACLMessage mensaje = blockingReceive(
                     jade.lang.acl.MessageTemplate.or(
@@ -119,6 +129,9 @@ public class Agente2 extends Agent {
                         mensaje.getConversationId()
                 );
                 System.out.println("[Agente2] ► [CÍCLICO] Respuesta enviada a " + emisor);
+
+                // --- NUEVA DIRECTRIZ: INCREMENTO DEL CONTADOR ---
+                contador++;
             }
         }
     }

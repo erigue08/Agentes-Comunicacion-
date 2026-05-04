@@ -17,7 +17,7 @@ public class Agente3 extends Agent {
     @Override
     protected void setup() {
         System.out.println("==================================================");
-        System.out.println("Hola, soy el Agente 3, comunicándome con el Agente2");
+        System.out.println("Hola, soy el Agente 3");
         System.out.println("==================================================");
 
         addBehaviour(new ComunicacionSimple());
